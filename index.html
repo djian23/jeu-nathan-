@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Math Blaster Academy 🚀</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== ÉCRAN D'ACCUEIL ===== -->
+  <div id="screen-home" class="screen active">
+    <div class="stars-bg"></div>
+    <div class="home-container">
+      <div class="logo-area">
+        <div class="logo-icon">🚀</div>
+        <h1 class="game-title">Math Blaster<br><span>Academy</span></h1>
+        <p class="tagline">Révise les maths en t'amusant !</p>
+      </div>
+
+      <div class="best-score-display" id="best-score-home">
+        🏆 Meilleur score : <span id="best-score-value">0</span>
+      </div>
+
+      <!-- Choix du niveau -->
+      <div class="selection-section">
+        <h2>Choisis ton niveau :</h2>
+        <div class="level-buttons">
+          <button class="level-btn active" data-level="ce2">
+            <span class="level-icon">⭐</span>
+            <span class="level-name">CE2</span>
+            <span class="level-desc">8-9 ans</span>
+          </button>
+          <button class="level-btn" data-level="cm1">
+            <span class="level-icon">⭐⭐</span>
+            <span class="level-name">CM1</span>
+            <span class="level-desc">9-10 ans</span>
+          </button>
+          <button class="level-btn" data-level="cm2">
+            <span class="level-icon">⭐⭐⭐</span>
+            <span class="level-name">CM2</span>
+            <span class="level-desc">10-11 ans</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Choix du mode -->
+      <div class="selection-section">
+        <h2>Choisis ton mode :</h2>
+        <div class="mode-buttons">
+          <button class="mode-btn active" data-mode="addition">➕ Additions / Soustractions</button>
+          <button class="mode-btn" data-mode="multiplication">✖️ Multiplications</button>
+          <button class="mode-btn" data-mode="division">➗ Divisions</button>
+          <button class="mode-btn" data-mode="problem">📝 Problèmes rapides</button>
+          <button class="mode-btn" data-mode="geometry">📐 Géométrie / Mesures</button>
+          <button class="mode-btn" data-mode="mixed">🌈 Mode mixte</button>
+        </div>
+      </div>
+
+      <button id="btn-start" class="btn-primary">
+        🚀 Commencer l'aventure !
+      </button>
+
+      <div class="controls-hint">
+        <span>🔊</span> Son : <button id="btn-sound-home" class="btn-icon" title="Son on/off">🔔</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== ÉCRAN DE JEU ===== -->
+  <div id="screen-game" class="screen">
+    <div class="stars-bg"></div>
+
+    <!-- HUD -->
+    <div class="hud">
+      <div class="hud-item lives-display">
+        <span id="lives-display">❤️❤️❤️</span>
+      </div>
+      <div class="hud-item score-display">
+        ⭐ <span id="score-display">0</span>
+      </div>
+      <div class="hud-item timer-display">
+        ⏱️ <span id="timer-display">60</span>s
+      </div>
+      <div class="hud-controls">
+        <button id="btn-pause" class="btn-icon" title="Pause">⏸️</button>
+        <button id="btn-sound-game" class="btn-icon" title="Son on/off">🔔</button>
+        <button id="btn-quit" class="btn-icon" title="Quitter">🏠</button>
+      </div>
+    </div>
+
+    <!-- Question -->
+    <div class="question-area">
+      <div id="question-text" class="question-text">Prêt ?</div>
+      <div id="question-count" class="question-count">Question 1</div>
+    </div>
+
+    <!-- Canvas de jeu -->
+    <canvas id="game-canvas"></canvas>
+
+    <!-- Feedback -->
+    <div id="feedback" class="feedback hidden"></div>
+
+    <!-- Explication pédagogique -->
+    <div id="explanation" class="explanation hidden">
+      <div class="explanation-inner">
+        <span id="explanation-text"></span>
+        <button id="btn-next" class="btn-small">Continuer ➡️</button>
+      </div>
+    </div>
+
+    <!-- Pause overlay -->
+    <div id="pause-overlay" class="pause-overlay hidden">
+      <div class="pause-box">
+        <div class="pause-icon">⏸️</div>
+        <h2>Pause</h2>
+        <button id="btn-resume" class="btn-primary">▶️ Reprendre</button>
+        <button id="btn-quit-pause" class="btn-secondary">🏠 Accueil</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== ÉCRAN DE FIN ===== -->
+  <div id="screen-end" class="screen">
+    <div class="stars-bg"></div>
+    <div class="end-container">
+      <div id="end-trophy" class="end-trophy">🏆</div>
+      <h2 id="end-message" class="end-message">Partie terminée !</h2>
+
+      <div class="end-stats">
+        <div class="stat-card">
+          <div class="stat-icon">⭐</div>
+          <div class="stat-value" id="end-score">0</div>
+          <div class="stat-label">Score final</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">✅</div>
+          <div class="stat-value" id="end-correct">0</div>
+          <div class="stat-label">Bonnes réponses</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">❌</div>
+          <div class="stat-value" id="end-wrong">0</div>
+          <div class="stat-label">Erreurs</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🎯</div>
+          <div class="stat-value" id="end-accuracy">0%</div>
+          <div class="stat-label">Précision</div>
+        </div>
+      </div>
+
+      <div id="new-record" class="new-record hidden">🎉 Nouveau record !</div>
+      <div class="end-level-info" id="end-level-info"></div>
+
+      <div class="end-buttons">
+        <button id="btn-replay" class="btn-primary">🔄 Rejouer</button>
+        <button id="btn-home" class="btn-secondary">🏠 Accueil</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
